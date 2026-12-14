@@ -1,0 +1,157 @@
+/* Algemene instellingen */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+        "header"
+        "nav"
+        "main"
+        "footer";
+
+    gap: 10px;
+    background-color: #f2f2f2;
+}
+
+/* Header */
+
+header {
+    grid-area: header;
+    background-color: #b6d7f0;
+    padding: 25px;
+    text-align: center;
+}
+
+/* Navigatie */
+
+nav {
+    grid-area: nav;
+    background-color: #333;
+    padding: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Main */
+
+main {
+    grid-area: main;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+        "hero"
+        "categories"
+        "products";
+
+    gap: 15px;
+    padding: 15px;
+}
+
+/* Hero */
+
+.hero {
+    grid-area: hero;
+    background-color: #fce4a6;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Categorieën */
+
+.categories {
+    grid-area: categories;
+    background-color: #c8e6c9;
+    padding: 20px;
+}
+
+.categories ul {
+    padding-left: 20px;
+}
+
+.categories li {
+    margin-bottom: 10px;
+}
+
+/* Producten */
+
+.products {
+    grid-area: products;
+
+    display: grid;
+
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+}
+
+/* Product kaarten */
+
+.product {
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.price {
+    font-weight: bold;
+    color: #248044;
+}
+
+/* Footer */
+
+footer {
+    grid-area: footer;
+    background-color: #b6d7f0;
+    padding: 20px;
+    text-align: center;
+}
+
+/* TABLET */
+
+@media (min-width: 768px) {
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* DESKTOP */
+
+@media (min-width: 1024px) {
+
+    main {
+        grid-template-columns: 220px 1fr;
+
+        grid-template-areas:
+            "hero hero"
+            "categories products";
+    }
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
